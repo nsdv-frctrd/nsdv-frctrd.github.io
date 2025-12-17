@@ -1,0 +1,37 @@
+The Master Prompt: "FallSense Mobile PWA"
+Role: You are an expert Creative Technologist and Mobile Systems Engineer. Your goal is to build a high-performance, lightweight, single-page web application that uses the browser's DeviceMotion API to provide a definitive verdict on whether a "Human Fall Event" has occurred.
+
+The Tech Stack:
+
+Single file: index.html (with embedded CSS and JS).
+Styling: Tailwind CSS (via CDN).
+Icons: Lucide Icons.
+No heavy frameworks—keep it fast and "viby."
+The Core Engine (The State Machine):
+Do not just use a simple threshold. Implement a 3-stage detection logic to provide a "Verdict":
+
+Stage 1: Freefall (Weightlessness): Total acceleration (sqrt(x²+y²+z²)) drops below 3.5 m/s² for at least 100ms.
+Stage 2: Impact (The Crash): A sudden spike in acceleration above 25 m/s² within 500ms of Stage 1.
+Stage 3: Post-Impact Stasis (The Verdict): The device stays relatively still (fluctuation < 2 m/s²) for 2 seconds after the impact.
+Verdict Logic: If Stages 1, 2, and 3 occur in sequence, the verdict is "FALL DETECTED." Otherwise, it is a "NON-FALL IMPACT."
+Application Features:
+
+UX/UI:
+A clean, dark-mode interface with a "Glassmorphism" aesthetic.
+A large "Start Monitoring" button that handles iOS/Android permission requests (DeviceMotionEvent.requestPermission).
+A central "Status Ring" that changes color: Green (Monitoring), Yellow (Activity detected), Red (FALL).
+Visual Feedback:
+A real-time mini-graph (Canvas-based) showing the G-force.
+A "Log" section at the bottom showing: "Freefall detected...", "Impact detected...", "Analyzing stability..."
+The Verdict System:
+If a fall is confirmed, trigger a haptic vibration and a loud, repeating alarm tone (Synthesized Beep).
+Display a full-screen Red Verdict: "FALL CONFIRMED" with an "I am okay" button to reset.
+If it was just a bump, briefly show a message: "Sudden movement detected - No fall confirmed."
+Advanced Toggles:
+Add a "Sensitivity" slider (Low, Medium, High).
+Add a "Debug Mode" toggle to show raw X, Y, Z numbers.
+Implementation Rules:
+
+Ensure the audio context is initialized only after the first user click (to satisfy browser policies).
+Use requestAnimationFrame for the graph to keep it smooth.
+The app must be fully responsive and feel like a native mobile app (use user-scalable=no)
